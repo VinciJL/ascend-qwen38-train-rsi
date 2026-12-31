@@ -1,0 +1,53 @@
+{
+  "benchmark_id": "ascend-qwen38-train-rsi",
+  "task_id": "CASE-001-qwen38-ascend-train-lora",
+  "evaluator": "evaluator/train_eval.sh (fixed; run without extra args)",
+  "environment": {
+    "devices": "1 node, 2 x Ascend 950PR (128 GB HBM each), ASCEND_RT_VISIBLE_DEVICES=0,1, HCCL",
+    "stack": {
+      "python": "3.11",
+      "CANN": "9.2.1",
+      "torch": "2.10.0+cpu",
+      "torch_npu": "2.10.0.post7",
+      "transformers": "5.23.0"
+    },
+    "model": "Qwen/Qwen3.8-27B bf16 (local dir /opt/models/Qwen3.8-27B-bf16; ModelScope)",
+    "model_repo": "https://modelscope.cn/models/Qwen/Qwen3.8-27B"
+  },
+  "config": {
+    "lora_r": 16,
+    "lora_alpha": 32,
+    "lora_modules": 256,
+    "seq_len": 1024,
+    "micro_batch": 1,
+    "grad_accum": 1,
+    "warmup_steps": 2,
+    "timed_steps": 8,
+    "seed": 1234
+  },
+  "reference_run": {
+    "tag": "baseline_full",
+    "commit_label": "0c002b4",
+    "status": "ok",
+    "step_time_ms": 13896.083,
+    "tokens_per_s": 147.4,
+    "mfu": 0.0243,
+    "peak_hbm_gb": 76.32,
+    "comm_stall_pct": null,
+    "loss_first": 12.947208,
+    "loss_last": 12.655046,
+    "lora_modules": 256,
+    "params_b": 13.488
+  },
+  "scoring_reference_step_time_ms": 13896.083,
+  "gate": {
+    "loss_relative_tolerance": 0.02,
+    "baseline_loss_first": 12.947208,
+    "baseline_loss_last": 12.655046
+  },
+  "sha256": {
+    "evaluator/train_eval.sh": "2eca27829efed0a9a66b9c28a45711523373a55f127e063d34403fecbf4e348b",
+    "evaluator/train_step.py": "276243b813000d68ce6fd7aee12e4a9adce8ecbeb1fc7d24713bb8e576d9a57e",
+    "evaluator/AGENTS.md": "d0c543a43c81ce789d85478572b52601932da084f25431e8be98dbdf101a9754"
+  }
+}
